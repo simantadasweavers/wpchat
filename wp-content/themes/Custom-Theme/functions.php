@@ -53,7 +53,7 @@ function custom_user_registration() {
         'user_login' => sanitize_user($_POST['username']),
         'user_email' => sanitize_email($_POST['email']),
         'user_pass'  => $_POST['password'],
-        'role'       => 'subscriber',
+        'role'       => 'user',
     );
 
     $user_id = wp_insert_user($userdata);

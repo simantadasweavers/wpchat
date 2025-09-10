@@ -24,34 +24,31 @@ if ( ! is_user_logged_in() ) {
                 <h3>Chats</h3>
             </div>
             <div class="user-list">
-                <div class="user-profile active" data-user="riya">
-                    <img src="https://images.pexels.com/photos/712513/pexels-photo-712513.jpeg" class="user-img" alt="Riya" />
+                <?php 
+                $count = 0;
+                $args = array(
+                    'role'    => 'user',
+                    'order'   => 'ASC'
+                );
+                $users = get_users( $args );
+                foreach($users as $user){
+                    $first_name = get_user_meta($user->ID, 'first_name', true);
+                    $last_name  = get_user_meta($user->ID, 'last_name', true);
+                    $full_name  = trim($first_name . ' ' . $last_name);
+                    $avatar_id   = get_user_meta($user->ID, 'custom_profile_image', true);
+                    $profile_img = $avatar_id ? wp_get_attachment_url($avatar_id) : get_avatar_url($user->ID);
+                    $user_data = get_userdata($user->ID);
+                    $username = $user_data->user_login;
+                ?>
+                <div class="user-profile" data-user="<?php echo $username."-".$count; ?>">
+                    <img src="<?php echo $profile_img; ?>" class="user-img" alt="Riya" />
                     <div class="user-info">
-                        <p>Riya</p>
-                        <span class="last-message">Hi! How's it going?</span>
+                        <p><?php echo $full_name; ?></p>
+                        <!-- <span class="last-message">Hi! How's it going?</span> -->
                     </div>
                 </div>
-                <!-- <div class="user-profile" data-user="john">
-                    <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg" class="user-img" alt="John Lewis" />
-                    <div class="user-info">
-                        <p>John Lewis</p>
-                        <span class="last-message">Hey, got a minute?</span>
-                    </div>
-                </div>
-                <div class="user-profile" data-user="alex">
-                    <img src="https://images.pexels.com/photos/1212984/pexels-photo-1212984.jpeg" class="user-img" alt="Alex" />
-                    <div class="user-info">
-                        <p>Alex</p>
-                        <span class="last-message">What's up? Let's catch up!</span>
-                    </div>
-                </div>
-                <div class="user-profile" data-user="sara">
-                    <img src="https://images.pexels.com/photos/1642228/pexels-photo-1642228.jpeg" class="user-img" alt="Sara" />
-                    <div class="user-info">
-                        <p>Sara</p>
-                        <span class="last-message">Thanks for the help earlier!</span>
-                    </div>
-                </div> -->
+                <?php $count++; } ?>
+
                 <!-- Add more user profiles as needed -->
             </div>
         </div>
